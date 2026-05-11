@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Expenses</h2>
+
+<form th:action="@{/add-expense}" method="post" th:object="${expense}">
+    <input type="text" th:field="*{title}" placeholder="Title"/>
+    <input type="number" th:field="*{amount}" placeholder="Amount"/>
+    <select th:field="*{category}">
+
+        <option value="">Select Category</option>
+
+        <option th:each="c : ${categories}"
+                th:value="${c.id}"
+                th:text="${c.name}">
+        </option>
+
+    </select>
+    <button type="submit">Add</button>
+</form>
+
+<table border="1">
+
+    <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="e : ${expenses}">
+
+        <td th:text="${e.title}"></td>
+
+        <td th:text="${e.amount}"></td>
+
+        <td th:text="${e.category.name}"></td>
+
+        <td>
+
+            <a th:href="@{/edit-expense/{id}(id=${e.id})}">
+                Edit
+            </a>
+            |
+            <a th:href="@{/delete-expense/{id}(id=${e.id})}">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+</table>
+<a th:href="@{/profile}">Profile</a>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
+</body>
+</html>

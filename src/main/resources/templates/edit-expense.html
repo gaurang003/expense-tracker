@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <title>Edit Expense</title>
+</head>
+
+<body>
+
+<h2>Edit Expense</h2>
+
+<form th:action="@{/update-expense}"
+      method="post"
+      th:object="${expense}">
+
+  <input type="hidden" th:field="*{id}"/>
+
+  <input type="text"
+         th:field="*{title}"
+         placeholder="Title"/>
+
+  <input type="number"
+         th:field="*{amount}"
+         placeholder="Amount"/>
+
+  <select th:field="*{category}">
+
+    <option th:each="c : ${categories}"
+            th:value="${c.id}"
+            th:text="${c.name}">
+    </option>
+
+  </select>
+
+  <button type="submit">
+    Update
+  </button>
+
+</form>
+
+<br>
+
+<a th:href="@{/dashboard}">
+  Back
+</a>
+
+</body>
+</html>
