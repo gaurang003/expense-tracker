@@ -7,6 +7,7 @@ import com.example.expensetracker.util.OtpUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
@@ -15,25 +16,21 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 
 @Component
-public class CustomAuthenticationSuccessHandler
-        implements AuthenticationSuccessHandler {
+public class CustomAuthenticationSuccessHandler implements AuthenticationSuccessHandler {
 
+    @Autowired
     private UserRepository userRepository;
+
+    @Autowired
     private EmailService emailService;
 
-    public CustomAuthenticationSuccessHandler(
-            UserRepository userRepository,
-            EmailService emailService) {
-
+    public CustomAuthenticationSuccessHandler(UserRepository userRepository, EmailService emailService) {
         this.userRepository = userRepository;
         this.emailService = emailService;
     }
 
     @Override
-    public void onAuthenticationSuccess(
-            HttpServletRequest request,
-            HttpServletResponse response,
-            Authentication authentication)
+    public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication)
             throws IOException, ServletException {
 
         String email = authentication.getName();
@@ -46,8 +43,7 @@ public class CustomAuthenticationSuccessHandler
 
             user.setOtp(otp);
 
-            user.setOtpGeneratedTime(
-                    LocalDateTime.now());
+            user.setOtpGeneratedTime(LocalDateTime.now());
 
             userRepository.save(user);
 
